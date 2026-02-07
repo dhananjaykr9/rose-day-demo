@@ -6,9 +6,9 @@ import { TypeAnimation } from 'react-type-animation';
 
 const images = [
   "/first-date.jpg", 
-  "/engagement-rings.jpg",
-  "/laughing-together.jpg",
-  "/traditional-look.jpg"
+  "/traditional-look.avif",
+  "/laughing-together.webp",
+  "/1.jpg"
 ];
 
 const FloatingHeart = ({ delay = 0, x = "50%", emoji = "❤️" }) => (
@@ -23,7 +23,6 @@ const FloatingHeart = ({ delay = 0, x = "50%", emoji = "❤️" }) => (
   </motion.div>
 );
 
-// FIX: Added isMuted and audioRef as props
 export default function Success({ isMuted, audioRef }) {
   const [index, setIndex] = useState(0);
   const [timeLeft, setTimeLeft] = useState("");
@@ -34,13 +33,12 @@ export default function Success({ isMuted, audioRef }) {
 
   const acceptTime = typeof window !== "undefined" ? localStorage.getItem("acceptTime") : "";
 
-  // FIX: Master Audio Sync Logic
+  // MASTER AUDIO SYNC: Ensures music stops/starts with the mute button
   useEffect(() => {
     if (audioRef && audioRef.current) {
       if (isMuted) {
         audioRef.current.pause();
       } else {
-        // Only play if it was already intended to be playing
         audioRef.current.play().catch(e => console.log("Audio play blocked"));
       }
     }
@@ -97,7 +95,7 @@ export default function Success({ isMuted, audioRef }) {
 
   const addToCalendar = () => {
     const event = {
-      text: "Our Wedding Day 💍",
+      text: "Mahesh & Sakshi's Wedding 💍",
       details: "The beginning of our forever together. ❤️",
       location: "In our hearts (and the venue!)",
       dates: "20260208T090000Z/20260208T230000Z"
@@ -144,7 +142,7 @@ export default function Success({ isMuted, audioRef }) {
               transition={{ duration: 1 }}
               className="w-full h-full object-cover"
               onError={(e) => { 
-                e.target.src = "https://via.placeholder.com/600/ffe4e6/be123c?text=Our+Memory+❤️"; 
+                e.target.src = "https://via.placeholder.com/600/ffe4e6/be123c?text=Mahesh+%26+Sakshi+❤️"; 
               }}
             />
           </AnimatePresence>
@@ -173,7 +171,7 @@ export default function Success({ isMuted, audioRef }) {
             transition={{ delay: 0.4 }}
             className="mt-3 text-rose-600 italic px-6 text-sm md:text-base leading-relaxed"
           >
-            "I'm so lucky to have you as my bride. Can't wait for our big day!"
+            "I'm so lucky to have you as my bride. Can't wait for our big day!" ❤️"
           </motion.p>
 
           {!showLetter && (
@@ -232,12 +230,13 @@ export default function Success({ isMuted, audioRef }) {
             </motion.button>
           </motion.div>
 
+          {/* Stats Section */}
           <div className="mt-12 w-full max-w-sm grid grid-cols-2 gap-4">
             {[
-              { label: "Days Together", value: `~${diffDays}`, icon: "📅" },
-              { label: "Love Level", value: "999%", icon: "📈" },
+              { label: "Days Together", value: `~${diffDays}`, icon: "📆" },
+              { label: "Love Level", value: "99.9%", icon: "📈" },
               { label: "Roses Given", value: "∞", icon: "💐" },
-              { label: "Future Status", value: "Bride-to-be", icon: "👰" },
+              { label: "Status", value: "Future Wife", icon: "👰" },
             ].map((stat, i) => (
               <motion.div
                 key={i}
@@ -271,16 +270,42 @@ export default function Success({ isMuted, audioRef }) {
             </button>
           </motion.div>
 
+          
+
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 1.5 }}
-            className="mt-8 text-[10px] text-rose-300 uppercase tracking-widest border-t border-rose-100 pt-4 w-full max-w-sm pb-10"
+            transition={{ delay: 2 }}
+            className="text-[10px] text-rose-300 uppercase tracking-widest border-t border-rose-100 pt-4 w-full max-w-sm pb-10"
           >
-            Official Rose Day Entry: {acceptTime || "Just Now"}
+            Rose Day Entry: {acceptTime || "Just Now"}
             <br />
-            Status: Forever Yours ❤️
+            Status: Mahesh ❤️ Sakshi
           </motion.div>
+
+          {/* Kshanika Digital Branding Section */}
+          <motion.a
+            href="https://kshanikadigital.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 1.8 }}
+            className="flex flex-col items-center gap-2 group cursor-pointer mb-10"
+          >
+            <img 
+              src="/logo-k.png" 
+              alt="Kshanika Digital" 
+              className="w-12 h-12 rounded-full shadow-md group-hover:scale-110 transition-transform border-2 border-white"
+            />
+            <div className="flex flex-col">
+              <span className="text-[10px] font-black uppercase tracking-widest text-rose-400 group-hover:text-rose-600 transition-colors">
+                Crafted by Kshanika Digital
+              </span>
+              <span className="text-[8px] text-rose-300">kshanikadigital.app</span>
+            </div>
+          </motion.a>
+
         </div>
       </motion.div>
 

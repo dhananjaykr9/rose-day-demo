@@ -18,6 +18,7 @@ const RoseRequest = ({ onAccept }) => {
     "You're chasing the wrong button!",
     "Give it a chance!",
     "Just click Yes already!",
+    "You are already in my love!"
   ];
 
   const moveButton = () => {
@@ -60,18 +61,18 @@ const RoseRequest = ({ onAccept }) => {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center h-screen px-4 overflow-hidden bg-transparent">
+    <div className="flex flex-col items-center justify-center min-h-screen px-4 py-8 overflow-y-auto bg-transparent">
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white/40 backdrop-blur-lg p-8 rounded-[2rem] shadow-2xl border border-white/60 max-sm w-full text-center relative z-10"
+        className="bg-white/40 backdrop-blur-lg p-6 sm:p-8 rounded-[2rem] shadow-2xl border border-white/60 max-w-sm w-full text-center relative z-10 my-auto"
       >
         {/* GIF RENDER WITH FALLBACK */}
         <motion.div
           initial={{ scale: 0 }}
           animate={{ scale: 1 }}
           transition={{ type: "spring", stiffness: 260, damping: 20 }}
-          className="w-40 h-40 mx-auto mb-6 flex items-center justify-center"
+          className="w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-4 sm:mb-6 flex items-center justify-center"
         >
           <img
             src="/200w.gif"
@@ -84,15 +85,15 @@ const RoseRequest = ({ onAccept }) => {
           />
         </motion.div>
 
-        <h1 className="text-3xl font-serif font-bold text-rose-600 mb-2 leading-tight">
+        <h1 className="text-2xl sm:text-3xl font-serif font-bold text-rose-600 mb-2 leading-tight">
           Will you be my Rose?
         </h1>
 
-        <p className="text-rose-400 h-6 mb-10 font-medium italic">
+        <p className="text-rose-400 h-6 mb-6 sm:mb-10 font-medium italic text-sm sm:text-base">
           {messages[messageIndex]}
         </p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-6 h-32 relative">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 min-h-[120px] sm:h-32 relative">
           <div className="relative">
             <motion.button
               onMouseEnter={() => {
@@ -102,7 +103,7 @@ const RoseRequest = ({ onAccept }) => {
               onClick={handleAccept}
               animate={{ scale: [1, 1.1, 1] }}
               transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-              className="z-50 bg-rose-500 hover:bg-rose-600 text-white font-bold py-4 px-12 rounded-full shadow-lg transition-all w-36 relative active:scale-95"
+              className="z-50 bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 sm:py-4 px-10 sm:px-12 rounded-full shadow-lg transition-all w-32 sm:w-36 relative active:scale-95"
             >
               Yes!
             </motion.button>
@@ -141,6 +142,15 @@ const RoseRequest = ({ onAccept }) => {
           >
             No
           </motion.button>
+        </div>
+
+        {/* LOGO ADDED HERE AT THE END */}
+        <div className="mt-6 sm:mt-8 flex justify-center opacity-50">
+          <img 
+            src="/logo-k.png" 
+            alt="Logo" 
+            className="w-8 h-8 sm:w-10 sm:h-10 object-contain grayscale hover:grayscale-0 transition-all"
+          />
         </div>
       </motion.div>
     </div>
